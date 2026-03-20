@@ -1,0 +1,39 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg-info/
+dist/
+build/
+.eggs/
+venv/
+env/
+.venv/
+.python-version
+
+# Environment
+.env
+.env.local
+
+# Models and weights
+models/*.pth
+models/*.pt
+models/*.bin
+models/*.onnx
+third_party/
+
+# Processing artifacts
+temp/
+output/
+uploads/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db

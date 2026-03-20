@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Live Translate</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app">
+        <header>
+            <h1>Live Translate</h1>
+            <p class="subtitle">Record yourself speaking, get a translated video with your voice</p>
+        </header>
+
+        <main>
+            <!-- Language Selection -->
+            <div class="language-bar">
+                <div class="lang-select">
+                    <label for="source-lang">From</label>
+                    <select id="source-lang">
+                        <option value="en" selected>English</option>
+                    </select>
+                </div>
+                <span class="arrow">&#8594;</span>
+                <div class="lang-select">
+                    <label for="target-lang">To</label>
+                    <select id="target-lang">
+                        <option value="tr" selected>Turkish</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Video Area -->
+            <div class="video-container">
+                <video id="webcam" autoplay muted playsinline></video>
+                <video id="result" controls style="display:none"></video>
+                <div id="no-camera" class="placeholder" style="display:none">
+                    <p>Camera access denied or unavailable</p>
+                </div>
+            </div>
+
+            <!-- Controls -->
+            <div class="controls">
+                <button id="btn-record" class="btn btn-record" disabled>
+                    <span class="dot"></span>
+                    Record
+                </button>
+                <button id="btn-stop" class="btn btn-stop" style="display:none">
+                    <span class="square"></span>
+                    Stop
+                </button>
+                <label class="toggle" title="Enable lip-sync deepfake (requires Wav2Lip setup)">
+                    <input type="checkbox" id="lip-sync-toggle">
+                    <span>Lip Sync</span>
+                </label>
+            </div>
+
+            <!-- Progress -->
+            <div id="progress-section" class="progress-section" style="display:none">
+                <div class="progress-bar">
+                    <div id="progress-fill" class="progress-fill" style="width:0%"></div>
+                </div>
+                <p id="progress-message" class="progress-message">Starting...</p>
+            </div>
+
+            <!-- Result Actions -->
+            <div id="result-actions" class="result-actions" style="display:none">
+                <button id="btn-download" class="btn btn-download">Download Video</button>
+                <button id="btn-new" class="btn btn-secondary">Record Another</button>
+            </div>
+
+            <!-- Transcript -->
+            <div id="transcript-section" class="transcript-section" style="display:none">
+                <div class="transcript-box">
+                    <h3>Original</h3>
+                    <p id="transcript-original"></p>
+                </div>
+                <div class="transcript-box">
+                    <h3>Translated</h3>
+                    <p id="transcript-translated"></p>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
