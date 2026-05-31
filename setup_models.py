@@ -3,6 +3,9 @@
 import argparse
 import os
 import subprocess
+
+# Auto-accept Coqui TTS license (non-commercial CPML)
+os.environ["COQUI_TOS_AGREED"] = "1"
 import sys
 
 

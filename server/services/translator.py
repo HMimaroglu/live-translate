@@ -24,7 +24,7 @@ class Translator:
         source_lang = next((l for l in installed if l.code == source), None)
         if source_lang:
             target_lang = next(
-                (t for t in source_lang.translations if t.code == target), None
+                (t for t in source_lang.translations_to if t.to_lang.code == target), None
             )
             if target_lang:
                 self._installed_pairs.add(pair)

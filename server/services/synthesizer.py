@@ -1,3 +1,7 @@
+import os
+
+os.environ["COQUI_TOS_AGREED"] = "1"
+
 from TTS.api import TTS
 from server.config import Config
 
